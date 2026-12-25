@@ -1,11 +1,11 @@
-#include "header.h"
-int countnode(SLL *ptr)
+#include"student.h"
+int  countnode(sll *p)
 {
-        int c=0;
-        while(ptr)
-        {
-                c++;
-                ptr=ptr->next;
-        }
-return c;
+	int c=0;
+	while(p)
+	{
+		c++;
+		p=p->next;
+	}
+	return c;
 }
