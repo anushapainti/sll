@@ -9,7 +9,6 @@ int  countnode(sll *p)
 	}
 	return c;
 }
-
 void Sort_the_list(sll *p)
 {
 	if(p==0)
