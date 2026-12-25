@@ -1,34 +1,47 @@
 //main.c
-#include "header.h"
-int main()
-{
-       SLL *headptr=0;
-        int c;
-	char op;
-        while(1)
-        {
-                printf("enter the option\n");
-		printf("*********************************************************\n");
-                printf("a.add new record\nb.show the list\nc.delete a record\nd.save record\ne.sort the list\nf.count records\ng.delete all records\nh.reverselist\ni.modify a record\nj.exit\n");
-                
-		printf("*********************************************************\n");
-		scanf(" %c",&op);
-                switch(op)
-                {
-                        case 'a':add_data(&headptr);break;
-                        case 'b':printnode(headptr);break;
-                        case 'c':stud_del(&headptr);break;
-                        case 'd':stud_save(headptr);break;
-                        case 'e':stud_sort(headptr);break;
-                        case 'f':c=countnode(headptr);
-                              printf("%d",c);
-                              break;
-                        case 'g':deleteall(&headptr);break;
-                        case 'h':revlist(headptr);break;
-                        case 'i':modify(headptr);break;
-                        case 'j':return 0;
-			default:printf("invalid choice\n");
-			        
-                }
-        }
-}
+#include "student.h" 
+void  file_record(sll **);
+   int main()
+   {
+   sll *hptr=0; 
+     file_record(&hptr);
+           int c;
+           char op;
+          while(1)
+          {
+                  printf("******** STUDENT RECORD MENU ********\n\033[32ma/A : Add new record\nd/D : Delete a record\ns/S : Show the list\nm/M : Modify a record\nv/V : Save records\ne/E : Exit\nt/T : Sort the list\nl/L : Delete all the records\nr/R: Reverse the list\033[0m\n");
+                  printf("enter your choice:");
+                 scanf(" %c",&op);
+                  switch(op)
+                  {
+                          case 'a' :
+                          case 'A' :
+                                  Add_new_record(&hptr);break;
+                          case 'd':
+                          case 'D':
+                                  Delete_a_record(&hptr);break;
+                          case 's':
+                          case 'S':
+                                  Show_the_list(hptr);break;
+                          case 'm':
+                          case 'M':
+                                  Modify_a_record(&hptr);break;
+                          case 'v':
+                          case 'V':
+                                  Save_records(hptr);break;
+                          case 'e':
+                          case 'E':
+                                  Exit(&hptr);break;
+                          case 't':
+                          case 'T':
+                                  Sort_the_list(hptr);break;
+                          case 'l':
+                          case 'L':
+                                  Delete_all_the_records(&hptr);break;
+                          case 'r':
+                          case 'R':
+                                 Reverse_the_list(&hptr);break;
+                          default:printf("unknown option\n");
+                  }
+          }
+  }
