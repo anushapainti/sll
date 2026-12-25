@@ -1,26 +1,56 @@
-#include "header.h"
-void add_data(SLL **ptr)
-{
-        SLL *new,*last;
-static int rollno=0;
-        new=malloc(sizeof(SLL));
-        printf("enter  name marks\n");
-        scanf(" %s %f",new->name,&new->marks);
-	rollno++;
-        new->rollno=rollno;
-        new->next=0;
-        if(*ptr==0)
-	{
-                *ptr=new;
-	}
-        else
-        {
-                last=*ptr;
-                while(last->next)
-		{
-                        last=last->next;
-	         }
-
-                last->next=new;
-        }
-}
+#include"student.h"
+void Add_new_record(sll **p)
+   {
+           sll *new,*t;
+           int roll = 1;
+           int flag;
+           new = malloc(sizeof(sll));
+           if (new == NULL)
+          {
+                  printf("Memory allocation failed\n");
+                  return;
+          }
+          while (1)
+          {
+                  t = *p;
+                  flag = 0;
+                  while (t!= NULL)
+                  {
+                          if (t->rollno == roll)
+                          {
+                                  flag = 1;
+                                  break;
+                          }
+                          t= t->next;
+                  }
+                  if (flag == 0)
+                          break;
+                  roll++;
+          }
+          new->rollno = roll;
+  
+          printf("Enter name: ");
+          scanf(" %s", new->name);
+          do
+          {
+                  printf("Enter percentage: ");
+                  scanf("%f", &new->percentage);
+                  if (new->percentage < 0 || new->percentage > 100)
+                  {
+                          printf("Invalid percentage\n");
+                  }
+          } while (new->percentage < 0 || new->percentage > 100);
+          if(*p==0||(*p)->rollno>new->rollno)
+          {
+                  new->next = *p;
+                  *p = new;
+          }
+          else
+          {
+                  t=*p;
+                  while(t->next !=0 &&t->next->rollno < new->rollno)
+                          t=t->next;
+                  new->next=t->next;
+                  t->next=new;
+          }
+  }
