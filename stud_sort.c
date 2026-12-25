@@ -1,4 +1,15 @@
 #include"student.h"
+int  countnode(sll *p)
+{
+	int c=0;
+	while(p)
+	{
+		c++;
+		p=p->next;
+	}
+	return c;
+}
+
 void Sort_the_list(sll *p)
 {
 	if(p==0)
