@@ -1,135 +1,77 @@
-#include "header.h"
-void deleteall(SLL **ptr)
-{
-        if(*ptr==0)
-        {
-                printf("no records");
-                return ;
-        }
-        SLL *del;
-        del=*ptr;
-        while(*ptr)
-        {
-                del=*ptr;
-                *ptr=(*ptr)->next;
-                free(del);
-        }
-        del=0;
-}
-
-void stud_del(SLL **ptr)
-{
-        SLL *del,*prev;
-        int num,op;
-        char *a;
-        del=prev=*ptr;
-        if(*ptr==0)
-        {
-                printf("no records");  return ;
-        }
-        printf("enter your choice\n");
-        printf("1.acr to rollno 2.acr to name\n");
-        scanf("%d",&op);
-        switch(op)
-        {
-
-        case 1:printf("enter the rollno\n");
-        scanf("%d",&num);
-        while(del)
-        {
-        if(del->rollno==num)
-                {
-                        if(del==*ptr)
-                                *ptr=del->next;
-                        else
-                               prev->next=del->next;
-                        free(del);
-                        del=0;
-                       return;
-                }
-
-                prev=del;
-                del=del->next;
-}
-break;
-
-
-case 2:
-{
-    int count=0;
-
-    printf("enter the name\n");
-    scanf("%s",a);
-
-    del=*ptr;
-
-    while(del)
-    {
-        if(strcmp(del->name,a)==0)
-        {
-            printf("rollno: %d  name: %s\n",del->rollno,del->name);
-            count++;
-        }
-        del=del->next;
-    }
-
-    if(count==0)
-    {
-        printf("record not found\n");
-        break;
-    }
-
-    if(count==1)
-    {
-        del=prev=*ptr;
-
-        while(del)
-        {
-            if(strcmp(del->name,a)==0)
-            {
-                if(del==*ptr)
-                    *ptr=del->next;
-                else
-                    prev->next=del->next;
-
-                free(del);
-                printf("record deleted\n");
-                return;
-            }
-
-            prev=del;
-            del=del->next;
-        }
-    }
-
-    else
-    {
-        printf("enter rollno to delete\n");
-        scanf("%d",&num);
-
-        del=prev=*ptr;
-
-        while(del)
-        {
-            if(del->rollno==num && strcmp(del->name,a)==0)
-            {
-                if(del==*ptr)
-                    *ptr=del->next;
-                else
-                    prev->next=del->next;
-
-                free(del);
-                printf("record deleted\n");
-                return;
-            }
-
-            prev=del;
-            del=del->next;
-        }
-
-        printf("record not found\n");
-    }
-    break;
-}
-}
-}
+#include "student.h"
+  
+   void Delete_a_record(sll **p)
+   {
+           if(*p==0)
+           {
+                   printf("no records found\n");
+                   return ;
+           }
+          char name[20];
+          int op,rollno,i,j;
+          sll *prev,*del=*p;
+          printf("enter opt:");
+          printf("1.delete a node using rollno\n2.delete a node using name\n");
+          scanf("%d",&op);
+          switch(op)
+          {
+                  case 1:
+                          printf("Enter a rollno to delete:");
+                          scanf("%d",&rollno);
+                          while(del)
+                          {
+                                  if(del->rollno==rollno)
+                                  {
+                                          if(del==*p)
+                                                  *p=del->next;
+                                          else
+                                                  prev->next=del->next;
+                                          free(del);
+                                          return ;
+                                  }
+                                  prev=del;
+                                  del=del->next;
+                          }
+                          printf("rollno is not found\n");
+                          break;
+  
+                  case 2:
+                          printf("Enter a name to delete:");
+                          scanf(" %s",name);
+                          while(del)
+                          {
+                                  if(strcmp(name,del->name)==0)
+                                  {
+                                         if(del==*p)
+                                                  *p=del->next;
+                                          else
+                                                  prev->next=del->next;
+                                          free(del);
+                                          return ;
+                                  }
+                                  prev=del;
+                                  del=del->next;
+                          }
+                          printf("name is not found\n");
+                          break;
+		  default:
+			  printf("invlaid option");
+          }
+  }
+  
+  void Delete_all_the_records(struct student **p)
+  {
+          if(*p==0)
+          {
+                  printf("no record founnd\n");
+                  return ;
+          }
+          struct student *del=*p;
+          while(del)
+          {
+                  *p=del->next;
+                  free(del);
+                  del=*p;
+          }
+          printf("all nodes are deleted\n");
+  }
