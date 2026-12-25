@@ -1,19 +1,26 @@
 #include<stdio.h>
-#include<string.h>
-#include<stdlib.h>
-typedef struct st
-{
-int rollno;
-char name[10];
-float marks;
-struct st *next;
-}SLL;
-void add_data(SLL **);
-void printnode(SLL *);
-void stud_del(SLL **);
-void stud_save(SLL *);
-  void stud_sort(SLL *);
-  void revlist(SLL *);
-  void deleteall(SLL **);
-  void modify(SLL *);
-  int countnode(SLL *);
+  #include<string.h>
+  #include<stdlib.h>
+  #include<ctype.h>
+  #include<math.h>
+  #include<unistd.h>
+   
+ typedef  struct student
+  {
+  int rollno;
+  char name[50];
+  float percentage;
+  struct student *next;
+  }sll;
+  
+  extern sll *hptr;
+
+  void Exit(sll **);
+  void  Add_new_record(sll **);
+  void Delete_a_record(sll **);
+  void Show_the_list(sll *);
+  void Modify_a_record(sll **);
+  void Save_records(sll *);
+  void Sort_the_list(sll *);
+  void Delete_all_the_records(sll **);
+  void Reverse_the_list(sll **);
